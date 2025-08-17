@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Druk Serenity Wear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/styles.css"/>
+</head>
+<body class="bg-amber-50 text-gray-800" data-page="order">
+  <div class="bg-amber-100/70 border-b border-amber-200 text-sm">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-3">
+      <span>📍 Thimphu, Bhutan</span>
+      <span>📞 +975 17990248</span>
+      <span class="badge">Made in Bhutan</span>
+      <div class="ml-auto flex items-center gap-2">
+        <select id="currency" class="bg-white border border-amber-300 rounded-lg px-2 py-1 text-sm">
+          <option value="USD">USD</option><option value="BTN">BTN</option><option value="INR">INR</option><option value="EUR">EUR</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <header class="sticky top-3 z-40 max-w-6xl mx-auto px-4">
+    <div class="rounded-2xl border border-amber-200 bg-white/80 backdrop-blur shadow flex items-center gap-3 px-4 py-3">
+      <img src="assets/logo.png" onerror="this.src='data:image/svg+xml;charset=utf-8,<?xml version='1.0'?><svg xmlns='http://www.w3.org/2000/svg' width='1000' height='600' viewBox='0 0 1000 600'><defs><pattern id='weave' width='16' height='16' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect width='16' height='16' fill='#f7f1df'/><path d='M0 8h16M8 0v16' stroke='#eab308' stroke-width='0.6' opacity='0.35'/></pattern></defs><rect width='100%' height='100%' fill='url(#weave)'/><rect x='12' y='12' width='976' height='576' rx='24' fill='none' stroke='#eab308' stroke-width='8'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial' font-size='42' fill='#2b2b2b'>Bhutan Mountains & Dzong (Banner)</text></svg>'" alt="Logo" class="h-10 w-10 rounded-xl"/>
+      <div class="font-extrabold">Druk Serenity Wear</div>
+      <div class="text-xs text-gray-500">Gho & Kira • Ships Worldwide</div>
+      <nav class="ml-auto flex flex-wrap gap-2">
+        <a href="index.html" data-page="home" class="nav-link px-3 py-1 rounded-xl hover:bg-amber-100 text-sm">Home</a>
+        <a href="men.html" data-page="men" class="nav-link px-3 py-1 rounded-xl hover:bg-amber-100 text-sm">Men’s Gho</a>
+        <a href="women.html" data-page="women" class="nav-link px-3 py-1 rounded-xl hover:bg-amber-100 text-sm">Women’s Kira</a>
+        <a href="tuition.html" data-page="tuition" class="nav-link px-3 py-1 rounded-xl hover:bg-amber-100 text-sm">Video Tuition</a>
+        <a href="reviews.html" data-page="reviews" class="nav-link px-3 py-1 rounded-xl hover:bg-amber-100 text-sm">Reviews</a>
+        <a href="showcase.html" data-page="showcase" class="nav-link px-3 py-1 rounded-xl hover:bg-amber-100 text-sm">Photo Showcase</a>
+        <a href="festivals.html" data-page="festivals" class="nav-link px-3 py-1 rounded-xl hover:bg-amber-100 text-sm">Festivals</a>
+        <a href="shipping.html" data-page="shipping" class="nav-link px-3 py-1 rounded-xl hover:bg-amber-100 text-sm">Shipping</a>
+        <a href="contact.html" data-page="contact" class="nav-link px-3 py-1 rounded-xl hover:bg-amber-100 text-sm">Contact</a>
+        <a href="order.html" data-page="order" class="nav-link px-3 py-1 rounded-xl hover:bg-amber-100 text-sm">Order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative">
+    <section class="pt-10 max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl font-black text-amber-700">Order Form</h2>
+      <form id="orderForm" class="bg-white border border-amber-200 rounded-2xl shadow p-4 mt-2">
+        <fieldset class="border border-amber-200 rounded-xl p-3">
+          <legend class="px-2 text-amber-700 font-bold">Product</legend>
+          <div class="grid md:grid-cols-2 gap-3">
+            <div><label class="text-sm">Item</label><input id="oItem" class="w-full border rounded-lg px-3 py-2" readonly></div>
+            <div><label class="text-sm">Price (<span id="curLbl"></span>)</label><input id="oPrice" class="w-full border rounded-lg px-3 py-2" readonly></div>
+          </div>
+        </fieldset>
+        <fieldset class="border border-amber-200 rounded-xl p-3 mt-3">
+          <legend class="px-2 text-amber-700 font-bold">Customer Details</legend>
+          <div class="grid md:grid-cols-2 gap-3">
+            <div><label class="text-sm">Full Name</label><input id="oName" class="w-full border rounded-lg px-3 py-2" required></div>
+            <div><label class="text-sm">Email</label><input id="oEmail" type="email" class="w-full border rounded-lg px-3 py-2" required></div>
+            <div><label class="text-sm">Phone</label><input id="oPhone" class="w-full border rounded-lg px-3 py-2" required></div>
+            <div><label class="text-sm">Country</label><select id="oCountry" class="w-full border rounded-lg px-3 py-2"><option>Bhutan</option><option>India</option><option>Nepal</option><option>USA</option><option>UK</option><option>Germany</option><option>France</option><option>Japan</option><option>Australia</option></select></div>
+          </div>
+          <label class="text-sm block mt-3">Delivery Address</label><textarea id="oAddress" rows="3" class="w-full border rounded-lg px-3 py-2" required></textarea>
+        </fieldset>
+        <fieldset class="border border-amber-200 rounded-xl p-3 mt-3">
+          <legend class="px-2 text-amber-700 font-bold">Payment</legend>
+          <select id="oPayment" class="w-full border rounded-lg px-3 py-2"><option>Cash on Delivery</option><option>Bank Transfer</option><option>Online Payment (coming soon)</option></select>
+        </fieldset>
+        <label class="text-sm block mt-3">Special Instructions</label><textarea id="oNotes" rows="2" class="w-full border rounded-lg px-3 py-2" placeholder="Measurements, color preferences, etc."></textarea>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-white font-bold shadow">Place Order</button>
+          <a id="waOrder" class="px-4 py-2 rounded-xl border border-amber-300 bg-white text-amber-700 font-bold" target="_blank">Order via WhatsApp</a>
+        </div>
+        <div id="oStatus" class="hidden bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-3 text-sm">Thank you! Your order was saved (demo). We will contact you shortly.</div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-amber-200 bg-gradient-to-br from-amber-50 to-amber-100 mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-4 gap-6">
+      <div><div class="font-extrabold text-lg">Druk Serenity Wear</div><p class="text-sm text-gray-600 mt-2">Celebrating Bhutanese heritage with quality, comfort, and worldwide access.</p></div>
+      <div class="text-sm"><div class="font-semibold mb-2">Customer Care</div><ul class="space-y-1 text-gray-600"><li><a href="shipping.html">Shipping & returns</a></li><li><a href="tuition.html">How to wear Gho & Kira</a></li><li><a href="reviews.html">Customer Reviews</a></li></ul></div>
+      <div class="text-sm"><div class="font-semibold mb-2">Store</div><ul class="space-y-1 text-gray-600"><li><a href="men.html">Men — Gho set</a></li><li><a href="women.html">Women — Kira set</a></li><li><a href="showcase.html">Photo Showcase</a></li></ul></div>
+      <div class="text-sm"><div class="font-semibold mb-2">Contact</div><p class="text-gray-600">Thimphu, Bhutan<br/>Phone: +975 17990248</p></div>
+    </div>
+    <div class="text-center text-xs text-gray-500 pb-8">© <span id="year"></span> Druk Serenity Wear — From Thimphu to the world.</div>
+  
+    <div class="max-w-6xl mx-auto px-4 pb-6">
+      <details class="text-xs text-gray-700 bg-white/70 border border-amber-200 rounded-xl p-3">
+        <summary class="cursor-pointer font-semibold">How to edit this site (owner)</summary>
+        <ul class="list-disc ml-5 mt-2 space-y-1">
+          <li>Edit <code>assets/app.js</code> to change products, prices, currency & phone.</li>
+          <li>Replace the logo at <code>assets/logo.png</code>.</li>
+          <li>Read the <a class="underline" href="README.md" download>README.md</a> for a full guide.</li>
+          <li>Track updates in <a class="underline" href="CHANGELOG.md" download>CHANGELOG.md</a>.</li>
+        </ul>
+      </details>
+    </div>
+</footer>
+  <a id="waFloat" class="whatsapp" target="_blank">WhatsApp Order</a>
+  <script src="assets/app.js"></script>
+</body>
+</html>
